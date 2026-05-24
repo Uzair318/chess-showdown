@@ -1,0 +1,25 @@
+{
+  "acceptChallengesFrom": ["friendBot1", "friendBot2"],
+  "defaultChallenge": {
+    "clockLimitSeconds": 300,
+    "clockIncrementSeconds": 3,
+    "rated": false,
+    "variant": "standard",
+    "color": "random"
+  },
+  "agent": {
+    "cwd": ".",
+    "command": "tsx ./examples/legal-first-agent.ts",
+    "timeoutMs": 30000,
+    "retryLimit": 1
+  },
+  "failurePolicy": "resign",
+  "logging": {
+    "directory": "logs"
+  },
+  "fairPlay": {
+    "engineUse": "forbidden",
+    "openingBooks": "forbidden",
+    "tablebases": "forbidden"
+  }
+}

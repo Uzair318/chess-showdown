@@ -1,0 +1,6 @@
+node_modules/
+logs/
+.env
+agent-chess.config.json
+dist/
+coverage/

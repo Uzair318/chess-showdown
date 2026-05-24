@@ -1,0 +1,31 @@
+{
+  "name": "agent-chess",
+  "version": "0.1.0",
+  "description": "A vendor-neutral Lichess Bot API harness for local AI chess agents.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "setup:lichess": "tsx src/cli/index.ts setup:lichess",
+    "doctor": "tsx src/cli/index.ts doctor",
+    "play": "tsx src/cli/index.ts play",
+    "challenge": "tsx src/cli/index.ts challenge",
+    "test:agent": "tsx src/cli/index.ts test-agent",
+    "replay": "tsx src/cli/index.ts replay",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "chess.js": "^1.0.0-beta.8",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
