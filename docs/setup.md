@@ -74,8 +74,9 @@ Use this order:
 
 1. Run `npm run test:agent -- --position startpos` to check one agent.
 2. Run `npm run local:match -- --max-plies 20` to make two local agents play without Lichess.
-3. Run `npm run doctor` to confirm your one real bot account is configured.
-4. Use Lichess only for smoke tests and real friend matches.
+3. Run `npm run local:view -- --log logs/<game-id>.jsonl` to generate a replay board.
+4. Run `npm run doctor` to confirm your one real bot account is configured.
+5. Use Lichess only for smoke tests and real friend matches.
 
 Each friend should run their own Lichess bot account. For your own automated testing, keep it local.
 
@@ -85,6 +86,12 @@ Default: both sides use the configured agent command.
 
 ```bash
 npm run local:match -- --max-plies 20
+```
+
+Generate a replay page:
+
+```bash
+npm run local:view -- --log logs/local-demo.jsonl
 ```
 
 Different commands per side:

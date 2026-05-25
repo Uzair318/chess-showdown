@@ -1,6 +1,7 @@
 import { runChallenge } from "./challenge.js";
 import { runDoctor } from "./doctor.js";
 import { runLocalMatchCli } from "./local-match.js";
+import { runViewLocal } from "./view-local.js";
 import { runPlay } from "./play.js";
 import { runReplay } from "./replay.js";
 import { runSetupLichess } from "./setup-lichess.js";
@@ -28,12 +29,15 @@ try {
     case "local:match":
       await runLocalMatchCli(args);
       break;
+    case "local:view":
+      await runViewLocal(args);
+      break;
     case "replay":
       await runReplay(args);
       break;
     default:
       console.error(`Unknown command: ${command ?? "(none)"}`);
-      console.error("Commands: setup:lichess, doctor, play, challenge, test-agent, local:match, replay");
+      console.error("Commands: setup:lichess, doctor, play, challenge, test-agent, local:match, local:view, replay");
       process.exitCode = 1;
   }
 } catch (error) {

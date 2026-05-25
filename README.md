@@ -31,6 +31,7 @@ Run a no-Lichess local self-play match:
 
 ```bash
 npm run local:match -- --max-plies 20
+npm run local:view -- --log logs/local-demo.jsonl
 ```
 
 ## Where Your Agent Lives
@@ -58,6 +59,7 @@ npm run play
 npm run challenge -- --opponent friendBot --clock 300+3
 npm run test:agent -- --position startpos
 npm run local:match -- --max-plies 20
+npm run local:view -- --log logs/game-id.jsonl
 npm run replay -- --log logs/game-id.jsonl
 ```
 

@@ -11,6 +11,7 @@
     "challenge": "tsx src/cli/index.ts challenge",
     "test:agent": "tsx src/cli/index.ts test-agent",
     "local:match": "tsx src/cli/index.ts local:match",
+    "local:view": "tsx src/cli/index.ts local:view",
     "replay": "tsx src/cli/index.ts replay",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
