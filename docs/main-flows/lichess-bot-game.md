@@ -50,3 +50,13 @@ npm run doctor
 npm run play
 npm run challenge -- --opponent <friend-bot> --clock 300+3
 ```
+
+## Developer Flow Without Multiple Accounts
+
+Use local self-play for repeatable testing:
+
+```bash
+npm run local:match -- --max-plies 20
+```
+
+This uses the same agent JSON contract as Lichess games, but it does not call Lichess. It is the preferred way to test multiple local agents owned by one developer.

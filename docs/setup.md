@@ -65,3 +65,43 @@ Local test agent:
   }
 }
 ```
+
+## Normal Developer Flow
+
+Do not create extra Lichess accounts just to test multiple bots.
+
+Use this order:
+
+1. Run `npm run test:agent -- --position startpos` to check one agent.
+2. Run `npm run local:match -- --max-plies 20` to make two local agents play without Lichess.
+3. Run `npm run doctor` to confirm your one real bot account is configured.
+4. Use Lichess only for smoke tests and real friend matches.
+
+Each friend should run their own Lichess bot account. For your own automated testing, keep it local.
+
+## Local Match Examples
+
+Default: both sides use the configured agent command.
+
+```bash
+npm run local:match -- --max-plies 20
+```
+
+Different commands per side:
+
+```bash
+npm run local:match -- \
+  --white "tsx ./examples/legal-first-agent.ts" \
+  --black "tsx ./examples/random-agent.ts" \
+  --max-plies 40
+```
+
+Different agent folders:
+
+```bash
+npm run local:match -- \
+  --white-cwd "./agents/my-agent" \
+  --white "codex exec \"Read stdin and return one MoveResponse JSON object only.\"" \
+  --black-cwd "." \
+  --black "tsx ./examples/random-agent.ts"
+```

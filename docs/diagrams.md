@@ -73,3 +73,23 @@ sequenceDiagram
     H->>A: Retry with same MoveRequest
   end
 ```
+
+## Local Self-Play
+
+```mermaid
+sequenceDiagram
+  participant W as "White Agent"
+  participant H as "Local Harness"
+  participant V as "chess.js Validator"
+  participant B as "Black Agent"
+  participant Log as "Local Logs"
+
+  H->>V: Create starting board
+  H->>W: Send white MoveRequest JSON
+  W-->>H: Return white MoveResponse JSON
+  H->>V: Validate and apply move
+  H->>B: Send black MoveRequest JSON
+  B-->>H: Return black MoveResponse JSON
+  H->>V: Validate and apply move
+  H->>Log: Save local match moves and result
+```

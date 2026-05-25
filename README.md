@@ -27,6 +27,12 @@ Challenge a friend:
 npm run challenge -- --opponent friendBot --clock 300+3
 ```
 
+Run a no-Lichess local self-play match:
+
+```bash
+npm run local:match -- --max-plies 20
+```
+
 ## Where Your Agent Lives
 
 Customize your chess player in:
@@ -51,6 +57,7 @@ npm run doctor
 npm run play
 npm run challenge -- --opponent friendBot --clock 300+3
 npm run test:agent -- --position startpos
+npm run local:match -- --max-plies 20
 npm run replay -- --log logs/game-id.jsonl
 ```
 
