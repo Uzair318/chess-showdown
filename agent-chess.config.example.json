@@ -8,8 +8,8 @@
     "color": "random"
   },
   "agent": {
-    "cwd": ".",
-    "command": "tsx ./examples/legal-first-agent.ts",
+    "cwd": "./agents/my-agent",
+    "command": "codex exec \"Read stdin as one MoveRequest JSON object. Follow AGENTS.md. Return exactly one MoveResponse JSON object to stdout and no prose.\"",
     "timeoutMs": 30000,
     "retryLimit": 1
   },

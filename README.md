@@ -54,7 +54,7 @@ agents/my-agent/
 - `examples.md` shows the exact JSON contract.
 - `CLAUDE.md` imports `AGENTS.md` for Claude Code compatibility.
 
-The runtime bridge is vendor-neutral. Codex, Claude, Cursor, or any script can play if it reads one JSON object from stdin and writes one JSON object to stdout.
+The runtime bridge is vendor-neutral across command-line AI agents. Codex, Claude, Cursor, or another local agent CLI can play if it reads one JSON object from stdin and writes one JSON object to stdout.
 
 ## Main Commands
 
