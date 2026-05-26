@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildFrames, buildLocalViewerHtml } from "../src/viewer/local-viewer.js";
+import { buildFrames, buildLiveLocalViewerHtml, buildLocalViewerHtml } from "../src/viewer/local-viewer.js";
 
 describe("local viewer", () => {
   it("builds one replay frame per ply plus the start position", () => {
@@ -24,5 +24,18 @@ describe("local viewer", () => {
     expect(html).toContain("viewer-test");
     expect(html).toContain("e2e4");
     expect(html).toContain("c7c5");
+  });
+
+  it("renders a live replay html document that polls a log file", () => {
+    const html = buildLiveLocalViewerHtml({
+      gameId: "viewer-test",
+      logFileName: "viewer-test.jsonl",
+      pollMs: 500
+    });
+
+    expect(html).toContain("<!doctype html>");
+    expect(html).toContain("viewer-test live replay");
+    expect(html).toContain("viewer-test.jsonl");
+    expect(html).toContain("fetch(logFileName");
   });
 });
