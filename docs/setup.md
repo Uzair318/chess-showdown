@@ -23,7 +23,7 @@ Each player defines their bot in `agents/my-agent/`.
 - `examples.md` shows valid stdin/stdout JSON.
 - `CLAUDE.md` only imports `AGENTS.md`.
 
-The harness does not care which AI tool you use. It only cares that the configured command reads one JSON object from stdin and writes one JSON object to stdout.
+The harness does not care which AI agent CLI you use. It only cares that the configured command reads one JSON object from stdin and writes one JSON object to stdout.
 
 ## Example Commands
 
@@ -53,13 +53,13 @@ Claude-style:
 }
 ```
 
-Local test agent:
+Cursor-style:
 
 ```json
 {
   "agent": {
-    "cwd": ".",
-    "command": "tsx ./examples/legal-first-agent.ts",
+    "cwd": "./agents/my-agent",
+    "command": "<your cursor agent command that reads stdin and returns one chess move as JSON only>",
     "timeoutMs": 30000,
     "retryLimit": 1
   }
@@ -98,8 +98,10 @@ Different commands per side:
 
 ```bash
 npm run local:match -- \
-  --white "tsx ./examples/legal-first-agent.ts" \
-  --black "tsx ./examples/random-agent.ts" \
+  --white-cwd "./agents/my-agent" \
+  --white "codex exec \"Read stdin and return one MoveResponse JSON object only.\"" \
+  --black-cwd "./agents/my-agent" \
+  --black "claude -p \"Read stdin and return one MoveResponse JSON object only.\"" \
   --max-plies 40
 ```
 
@@ -109,6 +111,6 @@ Different agent folders:
 npm run local:match -- \
   --white-cwd "./agents/my-agent" \
   --white "codex exec \"Read stdin and return one MoveResponse JSON object only.\"" \
-  --black-cwd "." \
-  --black "tsx ./examples/random-agent.ts"
+  --black-cwd "./agents/opponent-agent" \
+  --black "<opponent command that reads stdin and returns one MoveResponse JSON object only>"
 ```
