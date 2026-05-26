@@ -1,5 +1,5 @@
 import { writeLocalViewer } from "../viewer/local-viewer.js";
-import { getFlagValue } from "./args.js";
+import { getFlagValue, hasFlag } from "./args.js";
 
 export async function runViewLocal(args: string[]): Promise<void> {
   const logPath = getFlagValue(args, "log");
@@ -9,7 +9,8 @@ export async function runViewLocal(args: string[]): Promise<void> {
 
   const outputPath = writeLocalViewer({
     logPath,
-    outputPath: getFlagValue(args, "out")
+    outputPath: getFlagValue(args, "out"),
+    live: hasFlag(args, "live")
   });
 
   console.log(`Wrote ${outputPath}`);

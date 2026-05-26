@@ -88,6 +88,8 @@ Default: both sides use the configured agent command.
 npm run local:match -- --max-plies 20
 ```
 
+If `--max-plies` is omitted, local matches default to 160 plies.
+
 Generate a replay page:
 
 ```bash

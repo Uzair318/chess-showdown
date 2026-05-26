@@ -14,7 +14,7 @@ export async function runLocalMatchCli(args: string[]): Promise<void> {
   const blackCwd = getFlagValue(args, "black-cwd") ?? config.agent.cwd;
   const timeoutMs = Number(getFlagValue(args, "timeout-ms") ?? config.agent.timeoutMs);
   const retryLimit = Number(getFlagValue(args, "retry-limit") ?? config.agent.retryLimit);
-  const maxPlies = Number(getFlagValue(args, "max-plies") ?? 80);
+  const maxPlies = Number(getFlagValue(args, "max-plies") ?? 160);
 
   const result = await runLocalMatch({
     gameId,
