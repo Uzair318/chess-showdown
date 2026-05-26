@@ -4,6 +4,7 @@ import { handleChallengeEvent } from "../harness/challenge-runner.js";
 import { runGameStream } from "../harness/game-runner.js";
 import { ConsoleLogger, JsonlGameLogger } from "../logging/game-log.js";
 import { LichessClient } from "../lichess/client.js";
+import { lichessGameUrl } from "../lichess/game-url.js";
 import { isChallengeEvent, isGameStartEvent } from "../lichess/types.js";
 
 export async function runPlay(): Promise<void> {
@@ -34,6 +35,7 @@ export async function runPlay(): Promise<void> {
 
     if (isGameStartEvent(event)) {
       const gameId = event.game.id;
+      console.log(`Game started: ${lichessGameUrl(gameId)}`);
       const gameLogger = new JsonlGameLogger(config.logging.directory, gameId);
       await runGameStream({
         client,

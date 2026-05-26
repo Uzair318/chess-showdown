@@ -27,6 +27,12 @@ Challenge a friend:
 npm run challenge -- --opponent friendBot --clock 300+3
 ```
 
+When a real Lichess game starts, `npm run play` prints a watch URL:
+
+```text
+Game started: https://lichess.org/<gameId>
+```
+
 Run a no-Lichess local self-play match:
 
 ```bash
